@@ -34,7 +34,7 @@ Unfortunately, for the purpose of function reordering this list is incomplete as
 A talk describing this technique was presented at the 2019 Intel Open Source Technology Summit (slides/video to be posted when available). A PoC for the kernel is not yet available but is in progress.
 
 # Breakage
-As one can imagine, rearranging the kernel code at run time will break a lot of existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than runtime symbol locations. As the PoC matures, the list of affected tools will likely grow. Some example of tools likely to require changes (or simply not be used):
+As one can imagine, rearranging the kernel code at load time will break a lot of existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. As the PoC matures, the list of affected tools will likely grow. Some example of tools likely to require changes (or simply not be used):
 * certain functionality of gdb
 * ftrace
 * perf
