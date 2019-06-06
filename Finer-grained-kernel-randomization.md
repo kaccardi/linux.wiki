@@ -28,10 +28,10 @@ The relocation information is currently partially available. The existing kaslr 
 
 ![image of kernel relocations table](https://github.com/kaccardi/documentation/blob/master/relocation1.png)
 
-Unfortunately, for the purpose of function reordering this list is incomplete as it does not include relative relocations, as that is not needed for the existing algorithm. These needed relocations will need to be added to support kernel function reordering, along with changing the existing algorithm for updating the relocations to comprehend our shuffled sections. 
+Unfortunately, for the purpose of function reordering this list is incomplete as it does not include relative relocations, as that is not needed for the existing algorithm. These needed relocations have been added to support kernel function reordering, along with changing the existing algorithm for updating the relocations to comprehend our shuffled sections. 
 ![relocation entry with moved section](https://github.com/kaccardi/documentation/blob/master/reloc_with_shuffle.png)
 
-A talk describing this technique was presented at the 2019 Intel Open Source Technology Summit (slides/video to be posted when available). A PoC for the kernel is not yet available but is in progress.
+A talk describing this technique was presented at the 2019 Intel Open Source Technology Summit (slides/video to be posted when available). A PoC for the kernel which also contains the module reordering functionality is available [here](https://github.com/kaccardi/linux/tree/fg-kaslr).
 
 # Breakage
 As one can imagine, rearranging the kernel code at load time will break a lot of existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. As the PoC matures, the list of affected tools will likely grow. Some example of tools likely to require changes (or simply not be used):
