@@ -32,6 +32,11 @@ Unfortunately, for the purpose of function reordering this list is incomplete as
 ![relocation entry with moved section](https://github.com/kaccardi/documentation/blob/master/reloc_with_shuffle.png)
 
 A talk describing this technique was presented at the 2019 Intel Open Source Technology Summit (slides/video to be posted when available). A PoC for the kernel which also contains the module reordering functionality is available [here](https://github.com/kaccardi/linux/tree/fg-kaslr).
+# Building
+To enable fine grained kaslr in the prototype code, you need to have the following config options set (including all the ones you would use to build normal kaslr)
+
+`CONFIG_TEST_MODULE=y`
+`# CONFIG_FTRACE is not set`
 
 # Breakage
 As one can imagine, rearranging the kernel code at load time will break a lot of existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. As the PoC matures, the list of affected tools will likely grow. Some example of tools likely to require changes (or simply not be used):
