@@ -1,5 +1,7 @@
 This project seeks to improve the security of the current Linux kernel address space randomization algorithm (kaslr) by adding an additional level of randomization: function reordering
-
+# Project Status
+To see details of our work in progress, please check out out our
+[github project page](https://github.com/kaccardi/linux/projects/1)
 # Background
 Code diversity makes it harder for attackers to find the address of useful routines for their exploits. There has been a lot of academic research over the years on how to add code diversity, but in practice only one method has been widely deployed: base address randomization. This technique has been adopted in both user space and for the kernel, but this project is exclusively focused on improving the kernel aslr algorithm. The techniques used in this project were inspired by the [selfrando](https://github.com/immunant/selfrando) project.
 
