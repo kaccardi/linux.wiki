@@ -37,17 +37,12 @@ A talk describing this technique was presented at the 2019 Intel Open Source Tec
 # Building
 To enable fine grained kaslr in the prototype code, you need to have the following config options set (including all the ones you would use to build normal kaslr)
 
-`CONFIG_TEST_MODULE=y`
-`# CONFIG_FTRACE is not set`
+`CONFIG_FG_KASLR=y`
+`CONFIG_TEST_FGKASLR=y`
 
 # Breakage
-As one can imagine, rearranging the kernel code at load time will break a lot of existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. As the PoC matures, the list of affected tools will likely grow. Some example of tools likely to require changes (or simply not be used):
-* certain functionality of gdb
-* ftrace
-* perf
-
-Some tools have been tested and seem to work even with the shuffled sections
-* live patching
+As one can imagine, rearranging the kernel code at load time might break a existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. Many tools however are
+easily adjusted as they contain tables that generate relocation sections that allow us to update the addresses after we shuffle our sections. As the PoC matures, the list of affected tools might get larger. Currently only gdb is known to be impacted.
 
 # References
 If you would like to learn more about code diversification, here is a very small set of interesting and relevant papers for your reading pleasure.
