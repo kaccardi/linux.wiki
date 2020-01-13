@@ -38,7 +38,16 @@ A talk describing this technique was presented at the 2019 Intel Open Source Tec
 To enable fine grained kaslr in the prototype code, you need to have the following config options set (including all the ones you would use to build normal kaslr)
 
 `CONFIG_FG_KASLR=y`
-`CONFIG_TEST_FGKASLR=y`
+
+# Performance Impact
+There are two areas where function reordering can impact performance: boot time latency, and run time performance.
+##  Boot time latency
+This implementation of finer grained KASLR impacts the boot time of the kernel in several places. It requires additional parsing of the kernel ELF file to obtain the section headers of the sections to be randomized. It calls the random number generator for each section to be randomized to determine that section's new memory location. It copies the decompressed kernel into a new area of memory to avoid corruption when laying out the newly randomized sections. It increases the number of relocations the kernel has to perform at boot time vs. standard KASLR, and it also requires a lookup on each address that needs to be relocated to see if it was in a randomized section and needs to be adjusted by a new offset.
+
+Booting a test VM on a modern, well appointed system showed an increase in latency of approximately 1 second.
+
+## Run time
+(WIP: to be determined)
 
 # Breakage
 As one can imagine, rearranging the kernel code at load time might break a existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. Many tools however are
