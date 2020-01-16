@@ -49,6 +49,9 @@ Booting a test VM on a modern, well appointed system showed an increase in laten
 ## Run time
 (WIP: to be determined)
 
+# Image size
+Adding additional section headers as a result of compiling with -ffunction-sections will increase the size of the vmlinux ELF file. In addition, the vmlinux.bin file generated in arch/x86/boot/compressed by objcopy grows significantly with the current POC implementation. This is because the boot heap size must be dramatically increased to support shuffling the sections and re-sorting kallsyms. With a sample kernel compilation using a stock Fedora config, bzImage grew about 7.5X when CONFIG_FG_KASLR was enabled.
+
 # Breakage
 As one can imagine, rearranging the kernel code at load time might break a existing tools which rely on the information in the on-disk kernel binary or build time symbol locations rather than load time symbol locations. Many tools however are
 easily adjusted as they contain tables that generate relocation sections that allow us to update the addresses after we shuffle our sections. As the PoC matures, the list of affected tools might get larger. Currently only gdb is known to be impacted.
