@@ -3,7 +3,7 @@ This project seeks to improve the security of the current Linux kernel address s
 To see details of our work in progress, please check out out our
 [github project page](https://github.com/kaccardi/linux/projects/1)
 # Background
-Code diversity makes it harder for attackers to find the address of useful routines for their exploits. There has been a lot of academic research over the years on how to add code diversity, but in practice only one method has been widely deployed: base address randomization. This technique has been adopted in both user space and for the kernel, but this project is exclusively focused on improving the kernel aslr algorithm. The techniques used in this project were inspired by the [selfrando](https://github.com/immunant/selfrando) project.
+Code diversity makes it harder for attackers to find the address of useful routines for their exploits. There has been a lot of academic research over the years on how to add code diversity, but in practice only one method has been widely deployed: base address randomization. This technique has been adopted in both user space and for the kernel, but this project is exclusively focused on improving the kernel aslr algorithm. The techniques used in this project were inspired by the [selfrando](https://github.com/immunant/selfrando) project. As with the selfrando project, our design objective was to create a practical, deployable method to improve the defenses of the kernel against memory-corruption vulnerabilities.
 
 # Existing kaslr implementation shortcomings
 The kernel text segment is located within a fixed range that is larger than the actual size of the segment. The existing kaslr algorithm chooses a random starting address within this range at boot time that is large enough to hold the segment. The order of code within the segment is unchanged, only the base address is shifted. There are a few shortcomings with this algorithm:
@@ -47,7 +47,7 @@ This implementation of finer grained KASLR impacts the boot time of the kernel i
 Booting a test VM on a modern, well appointed system showed an increase in latency of approximately 1 second.
 
 ## Run time
-(WIP: to be determined)
+The performance impact at run-time of function reordering varies by workload. Using kcbench, a kernel compilation benchmark, the performance of a kernel build with finer grained KASLR was about 1% slower than a kernel with standard KASLR. Analysis with perf showed slightly higher L1-icache-load-misses vs. L1-icache-loads. Other workloads were examined as well, with varied results. Some workloads performed significantly worse under FGKASLR, while others stayed the same or were mysteriously better. In general, it will depend on the code flow whether or not finer grained KASLR will impact your workload, and how the underlying code was designed. Future work could identify hot areas that may not be randomized and either leave them in the .text section or group them together into a single section that may be randomized.
 
 # Image size
 Adding additional section headers as a result of compiling with -ffunction-sections will increase the size of the vmlinux ELF file. In addition, the vmlinux.bin file generated in arch/x86/boot/compressed by objcopy grows significantly with the current POC implementation. This is because the boot heap size must be dramatically increased to support shuffling the sections and re-sorting kallsyms. With a sample kernel compilation using a stock Fedora config, bzImage grew about 7.5X when CONFIG_FG_KASLR was enabled.
