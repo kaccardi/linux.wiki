@@ -5,8 +5,6 @@ To see details of our work in progress, please check out out our
 # Background
 Code diversity makes it harder for attackers to find the address of useful routines for their exploits. There has been a lot of academic research over the years on how to add code diversity, but in practice only one method has been widely deployed: base address randomization. This technique has been adopted in both user space and for the kernel, but this project is exclusively focused on improving the kernel aslr algorithm. The techniques used in this project were inspired by the [selfrando](https://github.com/immunant/selfrando) project. As with the selfrando project, our design objective was to create a practical, deployable method to improve the defenses of the kernel against memory-corruption vulnerabilities.
 
-# Threat Model
-# Existing Solutions for Code reuse attacks
 # Existing kaslr implementation shortcomings
 The kernel text segment is located within a fixed range that is larger than the actual size of the segment. The existing kaslr algorithm chooses a random starting address within this range at boot time that is large enough to hold the segment. The order of code within the segment is unchanged, only the base address is shifted. There are a few shortcomings with this algorithm:
 1. There are only so many locations that the kernel can fit in. This means that the entropy of this algorithm is fairly low, making it easier to brute force detect the location of the base address.
